@@ -1,9 +1,9 @@
 // Secuencia del Código Konami
 const konamiCode = [
-  "ArrowUp", "ArrowUp", 
-  "ArrowDown", "ArrowDown", 
-  "ArrowLeft", "ArrowRight", 
-  "ArrowLeft", "ArrowRight", 
+  "ArrowUp", "ArrowUp",
+  "ArrowDown", "ArrowDown",
+  "ArrowLeft", "ArrowRight",
+  "ArrowLeft", "ArrowRight",
   "b", "a"
 ];
 
@@ -13,8 +13,8 @@ let matrixIniciado = false;
 // Escuchar teclas para activar
 window.addEventListener("keydown", (e) => {
   const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-  const expectedKey = konamiCode[konamiIndex].length === 1 
-    ? konamiCode[konamiIndex].toLowerCase() 
+  const expectedKey = konamiCode[konamiIndex].length === 1
+    ? konamiCode[konamiIndex].toLowerCase()
     : konamiCode[konamiIndex];
 
   if (key === expectedKey) {
@@ -32,6 +32,13 @@ window.addEventListener("keydown", (e) => {
 function iniciarMatrixCustom() {
   if (matrixIniciado) return; // Evita duplicar el canvas si lo metes 2 veces
   matrixIniciado = true;
+  document.body.style.cursor =
+    'url("Img/cursor-si.png"), url("Img/cursor-si.cur"), auto';
+  document.querySelectorAll("a, button, input").forEach(element => {
+    element.style.cursor = 'url("Img/pointer-si.png"), url("Img/pointer-si.cur"), pointer'
+  });
+
+
 
   // Crear y configurar el Canvas automáticamente para el fondo
   const canvas = document.createElement("canvas");
@@ -56,7 +63,7 @@ function iniciarMatrixCustom() {
   window.addEventListener("resize", redimensionarCanvas);
 
   // Caracteres estilo Matrix (letras, números y símbolos)
-  const caracteres = "10YALMILAUREABRISAANTY1111111000000000000".split("");
+  const caracteres = "10YALMILAUREABRISAANTY1111111000000000000PUTODEMIERDA".split("");
   const fontSize = 24;
   let columnas = Math.floor(canvas.width / fontSize);
 
@@ -68,7 +75,7 @@ function iniciarMatrixCustom() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // Color de las letras (Morado Neón para Aure Pages)
-    ctx.fillStyle = "#f79655"; 
+    ctx.fillStyle = "#f79655";
     ctx.font = `${fontSize}px 'Tiny5', sans-serif`;
 
     // Recorrer y dibujar cada gota
